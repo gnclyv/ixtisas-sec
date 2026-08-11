@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+
+# Mühit dəyişənləri (məxfi məlumat — heç vaxt commit etməyin)
+.env
+.env.local
+.env.*.local
+
+# Build çıxışları
+/build
+/dist
+
+# Log fayllar
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistem faylları
+.DS_Store
+*.pem
+
+# Editor
+.vscode/
+.idea/

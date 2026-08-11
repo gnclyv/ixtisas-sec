@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  /* Rəng sistemi — yalnız bura sənədləşdirilib, dəyişmək lazım gələrsə tək yerdən idarə olunur */
+  --color-canvas: #fdfdfb;
+  --color-canvas-soft: #f3f7fd;
+  --color-ink: #1f2937;
+  --color-accent: #2563eb;
+  --color-accent-soft: #eaf1ff;
+
+  /* Fontlar (dəyərlər layout.js-də next/font ilə təyin olunan CSS dəyişənlərinə işarə edir) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ink);
+    border-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Yüngül, təmiz göy-ağ gradient — şəkil/foto əvəzinə istifadə olunur */
+  .bg-hero-gradient {
+    background:
+      radial-gradient(60% 50% at 85% 0%, color-mix(in srgb, var(--color-accent) 10%, transparent) 0%, transparent 70%),
+      radial-gradient(50% 40% at 10% 10%, color-mix(in srgb, var(--color-accent) 6%, transparent) 0%, transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, var(--color-canvas-soft) 100%);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* Klaviatura fokusu həmişə görünən olmalıdır — siçan ilə klikdə lazımsız halqa göstərilmir */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  /* İncə nöqtə naxışı — dekorativ fon detalı, şəkil əvəzedicisi */
+  .bg-dot-grid {
+    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Başlıqlarda istifadə olunan gradient mətn */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-ink) 25%, var(--color-accent) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .animate-blob {
+    animation: blob 16s ease-in-out infinite;
+  }
+  .animate-blob-delay {
+    animation: blob 16s ease-in-out infinite;
+    animation-delay: -8s;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-delay {
+    animation: float 7s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(4%, -6%) scale(1.08); }
+  66% { transform: translate(-3%, 4%) scale(0.95); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ixtisas-secimi-portali",
+  "version": "1.0.0",
+  "description": "Bala və qrupa uyğun ixtisas seçimi portalı (Next.js + Neon Tech)",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "bcryptjs": "^3.0.3",
+    "framer-motion": "^13.0.0",
+    "jose": "^6.2.8",
+    "lucide-react": "^0.475.0",
+    "next": "^16.3.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^4.3.3"
+  }
+}
